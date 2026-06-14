@@ -1,0 +1,17 @@
+server:
+  port: 9000
+
+jwt:
+  secret: ${JWT_SECRET:esta_es_una_clave_secreta_muy_larga_y_segura_para_ecommerce_2026}
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/${DB_NAME:authdb}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:rootpass}
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
